@@ -20,3 +20,9 @@ dotnet tool install --global CleanOldNuget --add-source https://nuget.pkg.github
 ```bash
 clean-old-nuget
 ```
+
+## Публикация на NuGet.org
+
+Создайте и опубликуйте GitHub Release для коммита из ветки `main`. Формат тега — `vX.Y.Z` или `X.Y.Z`. Для предварительной версии добавьте суффикс и отметьте выпуск как prerelease. GitHub Actions проверит тег, соберёт пакеты и отправит их на NuGet.org через окружение `nuget`. Создание тега, push в ветку и сохранение черновика не отправляют пакеты на NuGet.org.
+
+Для проверки без публикации откройте **Actions → NuGet Trusted Publishing → Run workflow** и выберите ветку `main`. Режим **validate** собирает и проверяет пакеты, **verify** проверяет только вход в NuGet. При сбое выпуска можно повторить его запуск. Если содержимое уже опубликованной версии отличается, отправка останавливается.
